@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=Kitchen-v5001_AA_Final_Part4
+#SBATCH --job-name=Kitchen
 #SBATCH --partition=long
 #SBATCH -c 48
 #SBATCH --output=slurm_logs/output-%j.txt
@@ -17,7 +17,7 @@ conda activate infinigen
 
 # v3001_final_outputs
 python -m infinigen.datagen.manage_jobs \
-    --output_folder v3001_final_outputs/Kitchen_v5001_AA_Final_Part4 \
+    --output_folder outputs/Kitchen \
     --overwrite \
     --num_scenes 1000 \
     --configs singleroom.gin studio.gin \
