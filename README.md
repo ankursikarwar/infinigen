@@ -1,4 +1,7 @@
 
+> [!IMPORTANT]
+> This is a modified version of Infinigen customized for generating indoor scenes for the [COSMIC benchmark](https://github.com/ankursikarwar/Cosmic). If you are looking to generate COSMIC-style scenes, use this branch (`cosmic`) instead of the original Infinigen repository. See the room-specific generation scripts: [bathroom.sh](https://github.com/ankursikarwar/infinigen/blob/cosmic/bathroom.sh), [bedroom.sh](https://github.com/ankursikarwar/infinigen/blob/cosmic/bedroom.sh), [diningroom.sh](https://github.com/ankursikarwar/infinigen/blob/cosmic/diningroom.sh), [kitchen.sh](https://github.com/ankursikarwar/infinigen/blob/cosmic/kitchen.sh), [livingroom.sh](https://github.com/ankursikarwar/infinigen/blob/cosmic/livingroom.sh).
+
 <div align="center">
 <img src="docs/images/infinigen.png" width="300"></img>
 </div>
