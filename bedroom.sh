@@ -15,7 +15,6 @@ export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.js
 module load anaconda/3
 conda activate infinigen
 
-# v3001_final_outputs
 python -m infinigen.datagen.manage_jobs \
     --output_folder outputs/Bedroom \
     --overwrite \
