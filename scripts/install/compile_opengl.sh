@@ -4,28 +4,13 @@ set -e
 
 cd ./infinigen/datagen/customgt
 
-cmake -S . -Bbuild -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_BUILD_TYPE=Release
-
-# cmake -S . -Bbuild -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_BUILD_TYPE=Release \
-#   -DOPENGL_EGL_INCLUDE_DIR=/home/mila/a/ankur.sikarwar/.conda/envs/infinigen/include \
-#   -DOPENGL_LIBRARIES=/home/mila/a/ankur.sikarwar/.conda/envs/infinigen/lib \
-#   -DEGL_INCLUDE_DIR=/home/mila/a/ankur.sikarwar/.conda/envs/infinigen/include \
-#   -DEGL_LIBRARIES=/home/mila/a/ankur.sikarwar/.conda/envs/infinigen/lib \
-#   -DCMAKE_PREFIX_PATH=/home/mila/a/ankur.sikarwar/.conda/envs/infinigen
-
-# cmake -S . -Bbuild -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_BUILD_TYPE=Release \
-#   -DOPENGL_EGL_INCLUDE_DIR=/network/scratch/b/buvanesa/conda_envs/infinigen/include \
-#   -DOPENGL_LIBRARIES=/network/scratch/b/buvanesa/conda_envs/infinigen/lib \
-#   -DEGL_INCLUDE_DIR=/network/scratch/b/buvanesa/conda_envs/infinigen/include \
-#   -DEGL_LIBRARIES=/network/scratch/b/buvanesa/conda_envs/infinigen/lib \
-#   -DCMAKE_PREFIX_PATH=/network/scratch/b/buvanesa/conda_envs/infinigen
-
+CONDA_PREFIX=$(conda run -n infinigen python -c "import sys; print(sys.prefix)")
 cmake -S . -Bbuild -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_BUILD_TYPE=Release \
-  -DOPENGL_EGL_INCLUDE_DIR=/home/mila/a/agrawala/.conda/envs/infinigen/include \
-  -DOPENGL_LIBRARIES=/home/mila/a/agrawala/.conda/envs/infinigen/lib \
-  -DEGL_INCLUDE_DIR=/home/mila/a/agrawala/.conda/envs/infinigen/include \
-  -DEGL_LIBRARIES=/home/mila/a/agrawala/.conda/envs/infinigen/lib \
-  -DCMAKE_PREFIX_PATH=/home/mila/a/agrawala/.conda/envs/infinigen
+  -DOPENGL_EGL_INCLUDE_DIR=${CONDA_PREFIX}/include \
+  -DOPENGL_LIBRARIES=${CONDA_PREFIX}/lib \
+  -DEGL_INCLUDE_DIR=${CONDA_PREFIX}/include \
+  -DEGL_LIBRARIES=${CONDA_PREFIX}/lib \
+  -DCMAKE_PREFIX_PATH=${CONDA_PREFIX}
 
 cmake --build build --target all
 ./build/customgt -in x -dst_in x -out x --frame 0 --dst_frame 0

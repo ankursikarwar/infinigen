@@ -2,8 +2,8 @@
 #SBATCH --job-name=Kitchen-v5001_AA_Final_Part4
 #SBATCH --partition=long
 #SBATCH -c 48
-#SBATCH --output=/network/scratch/a/ankur.sikarwar/infinigen/slurm_logs_output/kitchen_v5001_AA_Final_Part4_job_output-%j.txt
-#SBATCH --error=/network/scratch/a/ankur.sikarwar/infinigen/slurm_logs_error/kitchen_v5001_AA_Final_Part4_job_error-%j.txt
+#SBATCH --output=slurm_logs/output-%j.txt
+#SBATCH --error=slurm_logs/error-%j.txt
 #SBATCH --ntasks=1
 #SBATCH --gres=gpu:1
 #SBATCH --time=24:00:00

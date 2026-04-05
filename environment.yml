@@ -178,5 +178,4 @@ dependencies:
     - wheel==0.45.1
     - xarray==2025.7.1
     - zstandard==0.23.0
-prefix: /home/mila/a/ankur.sikarwar/.conda/envs/infinigen
 
